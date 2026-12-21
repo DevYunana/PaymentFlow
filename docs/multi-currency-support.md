@@ -21,10 +21,19 @@ the live exchange-rate integration.
   and invalidated independently.
 
 ### Decimal Precision
+
 - All internal amounts use **stroops** (1 XLM = 10,000,000 stroops).
 - Fiat conversion uses `decimal.js` to avoid IEEE 754 drift.
 - Each currency applies its own decimal-place rule (e.g. JPY → 0 dp, KWD → 3 dp,
   USD/EUR/NGN → 2 dp). Rules are exported in `CURRENCY_DECIMALS`.
+
+### Display Formatting
+- Fiat amounts use the active user locale, falling back through the saved locale
+  and browser locale before using the runtime default.
+- Displayed amounts include both the locale-formatted currency symbol and the
+  ISO currency code, so exported or copied values remain unambiguous.
+- Negative fiat amounts use the locale's accounting format (for example,
+  parentheses where supported).
 
 ### Payment Intent Rate Lock
 - On payment intent creation the current rate is captured via `captureFiatSnapshot`.
