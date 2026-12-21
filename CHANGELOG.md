@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Features
+
+* **#977:** add a saved, resumable onboarding checklist with progress and unsaved-change protection
+
 ## 1.0.0 (2026-11-27)
 
 ### Features
